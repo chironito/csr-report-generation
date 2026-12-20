@@ -5,7 +5,7 @@ documents are parsed into a parent/child RAG library, a template drives
 AI authoring section by section, and an LLM-judge QA loop gates every
 authored section before it reaches the output docx.
 
-Design rule inherited from the Syneos CSR revamp: **the LLM never touches
+Design rule inherited from the CSR revamp: **the LLM never touches
 XML**. Tables and figures are stored as document XML/blobs during parsing
 and inserted verbatim by the builder. The LLM is used only where regex
 parsing fails (fallback) and where prose must be authored. Sections that
