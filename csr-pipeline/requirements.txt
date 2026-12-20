@@ -1,0 +1,7 @@
+# Runtime (deployment environment: Azure Container Apps)
+python-docx>=1.1.0          # docx parsing + output construction (bundles lxml)
+openai>=1.40.0              # Azure OpenAI client
+psycopg[binary]>=3.1.0     # PostgreSQL + pgvector store (production only)
+
+# Development / demo
+pytest>=8.0.0
