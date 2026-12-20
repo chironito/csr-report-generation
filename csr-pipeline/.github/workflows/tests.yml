@@ -1,0 +1,39 @@
+name: tests
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+
+jobs:
+  offline:
+    name: Offline suite (zero dependencies)
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Run stdlib test suite
+        run: PYTHONPATH=src python -m unittest discover -s tests -v
+
+  integration:
+    name: Full suite + end-to-end demo (python-docx)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install python-docx
+        run: pip install python-docx
+      - name: Run full test suite (incl. docx integration tests)
+        run: PYTHONPATH=src python -m unittest discover -s tests -v
+      - name: Run end-to-end demo (deterministic mock LLM, no network)
+        run: python scripts/run_demo.py
+      - name: Show QA report
+        run: cat demo/output/qa_report.json
